@@ -1,0 +1,49 @@
+<!-- Table of Contents -->
+<section class="toc-page">
+  <h2 class="toc-heading">Contents</h2>
+  <div class="toc-rule"></div>
+
+  <nav class="toc">
+    <ol class="toc-list">
+      <li class="toc-frontmatter">
+        <a href="#dedication">Dedication</a>
+      </li>
+      <li class="toc-frontmatter">
+        <a href="#preface">Preface</a>
+      </li>
+
+      {% for chapter in chapters %}
+      <li class="toc-chapter">
+        <a href="#chapter-{{ loop.index }}">
+          <span class="toc-chapter-number">Chapter {{ loop.index }}</span>
+          <span class="toc-chapter-title">{{ chapter.title }}</span>
+          <span class="toc-dots"></span>
+        </a>
+
+        {% if chapter.people %}
+        <ol class="toc-sublist">
+          {% for person in chapter.people %}
+          <li>
+            <a href="#person-{{ person.id }}">
+              <span class="toc-person-name">{{ person.full_name }}</span>
+              {% if person.lifespan %}
+              <span class="toc-person-dates">({{ person.lifespan }})</span>
+              {% endif %}
+              <span class="toc-dots"></span>
+            </a>
+          </li>
+          {% endfor %}
+        </ol>
+        {% endif %}
+      </li>
+      {% endfor %}
+
+      <li class="toc-backmatter">
+        <a href="#sources">Sources &amp; Bibliography</a>
+      </li>
+      <li class="toc-backmatter">
+        <a href="#index">Index of Names</a>
+      </li>
+    </ol>
+  </nav>
+</section>

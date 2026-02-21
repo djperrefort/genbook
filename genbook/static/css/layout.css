@@ -1,0 +1,771 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   LAYOUT.CSS — Structural layout for all book components
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Cover Page ───────────────────────────────────────────────────────────── */
+
+.cover-page {
+    width: 6in;
+    height: 9in;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2c2520;
+    color: #f4efe8;
+}
+
+.cover-border {
+    width: 4.5in;
+    height: 7.5in;
+    border: 1.5pt solid #c4a66a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5in;
+    position: relative;
+}
+
+.cover-content {
+    text-align: center;
+}
+
+.cover-supertitle {
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+    font-size: 0.75em;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: #c4a66a;
+    margin-bottom: 0.5em;
+}
+
+.cover-title {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 2.6em;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: #f4efe8;
+    margin: 0.1em 0;
+    line-height: 1.15;
+}
+
+.cover-rule {
+    margin: 0.6em 0;
+}
+
+.rule-ornament {
+    color: #c4a66a;
+    font-size: 0.9em;
+}
+
+.cover-subtitle {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 1.1em;
+    font-style: italic;
+    color: #d4ccc0;
+    line-height: 1.5;
+    margin-bottom: 0.8em;
+}
+
+.cover-dates {
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+    font-size: 0.8em;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: #c4a66a;
+}
+
+.cover-ornament {
+    color: #c4a66a;
+    font-size: 1.4em;
+    position: absolute;
+}
+
+.cover-ornament.top {
+    top: 0.35in;
+}
+
+.cover-ornament.bottom {
+    bottom: 0.35in;
+}
+
+/* ── Half Title Page ──────────────────────────────────────────────────────── */
+
+.half-title-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.half-title {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 1.8em;
+    font-weight: 400;
+    color: #5c5147;
+    letter-spacing: 0.03em;
+}
+
+/* ── Title Page ───────────────────────────────────────────────────────────── */
+
+.title-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+}
+
+.title-ornament-top,
+.title-ornament-bottom {
+    color: #8a7e72;
+    font-size: 0.85em;
+    letter-spacing: 0.5em;
+}
+
+.title-supertitle {
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+    font-size: 0.75em;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: #8a7e72;
+    margin-bottom: 0.3em;
+}
+
+.title-main {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 2.8em;
+    font-weight: 400;
+    color: #2c2520;
+    margin: 0.15em 0;
+}
+
+.title-rule {
+    width: 2in;
+    height: 0.5pt;
+    background: #c4a66a;
+    margin: 0.8em auto;
+}
+
+.title-description {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 1.05em;
+    line-height: 1.7;
+    color: #5c5147;
+    margin-bottom: 1.5em;
+}
+
+.title-compiled {
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+    font-size: 0.8em;
+    font-weight: 300;
+    color: #8a7e72;
+    line-height: 1.8;
+}
+
+.title-year {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 1.1em;
+    color: #5c5147;
+    margin-top: 1em;
+}
+
+/* ── Colophon Page ────────────────────────────────────────────────────────── */
+
+.colophon-page {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+}
+
+.colophon-content {
+    font-size: 0.8em;
+    color: #8a7e72;
+    line-height: 1.7;
+}
+
+.colophon-content p {
+    text-align: left;
+    margin-bottom: 0.8em;
+}
+
+.colophon-edition {
+    font-weight: 700;
+    margin-top: 1.5em !important;
+}
+
+.colophon-typeset {
+    font-style: italic;
+}
+
+/* ── Dedication Page ──────────────────────────────────────────────────────── */
+
+.dedication-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.dedication-content {
+    text-align: center;
+    max-width: 3.5in;
+}
+
+.dedication-text {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 1.15em;
+    font-style: italic;
+    line-height: 1.8;
+    color: #5c5147;
+    text-align: center;
+}
+
+.dedication-ornament {
+    color: #c4a66a;
+    font-size: 1.5em;
+    margin-top: 1em;
+}
+
+/* ── Table of Contents ────────────────────────────────────────────────────── */
+
+.toc-heading {
+    text-align: center;
+    font-size: 1.6em;
+    margin-bottom: 0.2em;
+}
+
+.toc-rule {
+    width: 1.5in;
+    height: 0.5pt;
+    background: #c4a66a;
+    margin: 0 auto 1.5em;
+}
+
+.toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.toc-list li {
+    margin-bottom: 0;
+}
+
+.toc-list a {
+    display: flex;
+    align-items: baseline;
+    text-decoration: none;
+    color: #2c2520;
+    line-height: 1.8;
+}
+
+.toc-dots {
+    flex: 1;
+    border-bottom: 0.5pt dotted #c4b5a4;
+    margin: 0 0.4em;
+    min-width: 1em;
+}
+
+.toc-frontmatter,
+.toc-backmatter {
+    margin-bottom: 0.3em;
+}
+
+.toc-frontmatter a,
+.toc-backmatter a {
+    font-size: 0.9em;
+    color: #5c5147;
+}
+
+.toc-chapter {
+    margin-top: 0.8em;
+    margin-bottom: 0.6em;
+}
+
+.toc-chapter-number {
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+    font-size: 0.7em;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #8a7e72;
+    margin-right: 0.6em;
+    white-space: nowrap;
+}
+
+.toc-chapter-title {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 1.15em;
+    font-weight: 500;
+}
+
+.toc-sublist {
+    list-style: none;
+    margin: 0.15em 0 0 1.8em;
+    padding: 0;
+}
+
+.toc-sublist a {
+    font-size: 0.85em;
+    color: #5c5147;
+    line-height: 1.6;
+}
+
+.toc-person-name {
+    font-style: italic;
+}
+
+.toc-person-dates {
+    font-size: 0.85em;
+    color: #8a7e72;
+    margin-left: 0.3em;
+    white-space: nowrap;
+}
+
+/* ── Chapter Opener ───────────────────────────────────────────────────────── */
+
+.chapter-opener {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    padding-top: 2.5in;
+}
+
+.chapter-opener-ornament {
+    color: #c4a66a;
+    font-size: 1.8em;
+    margin-bottom: 0.6em;
+}
+
+.chapter-number {
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+    font-size: 0.7em;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    color: #8a7e72;
+    margin-bottom: 0.4em;
+}
+
+.chapter-title {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 2em;
+    font-weight: 400;
+    color: #2c2520;
+    margin-bottom: 0.15em;
+}
+
+.chapter-subtitle {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 0.95em;
+    font-style: italic;
+    color: #6b6057;
+    margin-bottom: 0.8em;
+}
+
+.chapter-rule {
+    margin: 0.6em 0;
+}
+
+.rule-diamond {
+    color: #c4a66a;
+    font-size: 0.6em;
+}
+
+/* ── Chapter Narrative ────────────────────────────────────────────────────── */
+
+.chapter-narrative {
+    margin-bottom: 1.8em;
+}
+
+/* ── Family Group ─────────────────────────────────────────────────────────── */
+
+.family-group {
+    margin: 1.5em 0 2em;
+    padding: 1em 1.2em;
+    border: 0.5pt solid #d8cfc4;
+    background: #faf8f5;
+}
+
+.family-header {
+    text-align: center;
+    margin-bottom: 0.8em;
+    padding-bottom: 0.6em;
+    border-bottom: 0.5pt solid #e2dbd2;
+}
+
+.family-name {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 1.25em;
+    font-weight: 500;
+    color: #3d3630;
+    margin-bottom: 0.15em;
+}
+
+.family-marriage {
+    font-size: 0.85em;
+    color: #6b6057;
+}
+
+.event-label {
+    font-style: italic;
+    margin-right: 0.3em;
+}
+
+.family-parents {
+    display: flex;
+    justify-content: center;
+    gap: 2em;
+    margin-bottom: 1em;
+}
+
+.parent-summary {
+    text-align: center;
+}
+
+.parent-role {
+    display: block;
+    font-size: 0.7em;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #8a7e72;
+    margin-bottom: 0.15em;
+}
+
+.parent-name {
+    display: block;
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 1.05em;
+    font-weight: 500;
+}
+
+.parent-dates {
+    display: block;
+    font-size: 0.8em;
+    color: #8a7e72;
+}
+
+.children-heading {
+    font-size: 0.7em;
+    margin-bottom: 0.3em;
+    color: #6b6057;
+    border-bottom: 0.5pt solid #e2dbd2;
+    padding-bottom: 0.3em;
+}
+
+.children-list {
+    margin-left: 0;
+    padding-left: 1em;
+}
+
+.child-entry {
+    line-height: 1.6;
+    margin-bottom: 0.2em;
+    font-size: 0.9em;
+}
+
+.child-sex-marker {
+    display: inline-block;
+    width: 1.2em;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.child-sex-marker.female {
+    color: #9e6b7b;
+}
+
+.child-sex-marker.male {
+    color: #5a7b9e;
+}
+
+.child-name {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-weight: 500;
+}
+
+.child-dates {
+    font-size: 0.85em;
+    color: #8a7e72;
+    margin-left: 0.2em;
+}
+
+.child-birthplace {
+    font-size: 0.8em;
+    font-style: italic;
+    color: #8a7e72;
+}
+
+/* ── Individual Biography ─────────────────────────────────────────────────── */
+
+.individual {
+    margin: 2em 0;
+    padding-top: 1em;
+}
+
+.individual-header {
+    text-align: center;
+    margin-bottom: 1em;
+}
+
+.individual-ornament {
+    color: #c4a66a;
+    font-size: 0.7em;
+    margin-bottom: 0.4em;
+}
+
+.individual-name {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 1.5em;
+    font-weight: 400;
+    color: #2c2520;
+    margin-bottom: 0.1em;
+}
+
+.individual-lifespan {
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+    font-size: 0.85em;
+    font-weight: 300;
+    color: #8a7e72;
+    letter-spacing: 0.1em;
+}
+
+/* ── Vital Statistics ─────────────────────────────────────────────────────── */
+
+.vital-stats {
+    margin: 0.8em 0 1.2em;
+    padding: 0.6em 0;
+    border-top: 0.5pt solid #d8cfc4;
+    border-bottom: 0.5pt solid #d8cfc4;
+}
+
+.vital-row {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 0.25em;
+    font-size: 0.9em;
+}
+
+.vital-label {
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+    font-weight: 700;
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #6b6057;
+    width: 3em;
+    flex-shrink: 0;
+}
+
+.vital-value {
+    color: #3d3630;
+}
+
+.vital-note {
+    font-style: italic;
+    font-size: 0.9em;
+    color: #6b6057;
+}
+
+/* ── Events Timeline ──────────────────────────────────────────────────────── */
+
+.events-timeline {
+    margin: 1em 0;
+}
+
+.events-heading {
+    font-size: 0.7em;
+    color: #6b6057;
+    margin-bottom: 0.5em;
+}
+
+.event-entry {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 0.6em;
+    font-size: 0.9em;
+    padding-left: 0.5em;
+    border-left: 1.5pt solid #d8cfc4;
+}
+
+.event-date {
+    width: 7em;
+    flex-shrink: 0;
+    font-size: 0.85em;
+    color: #8a7e72;
+    font-style: italic;
+}
+
+.event-type {
+    font-weight: 700;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #5a3e2b;
+}
+
+.event-description {
+    margin: 0.15em 0 0;
+    text-align: left;
+    font-size: 0.95em;
+}
+
+.event-place {
+    font-size: 0.85em;
+    font-style: italic;
+    color: #8a7e72;
+}
+
+/* ── Biography Text ───────────────────────────────────────────────────────── */
+
+.biography {
+    margin: 1em 0;
+}
+
+/* ── Citations ────────────────────────────────────────────────────────────── */
+
+.person-citations {
+    margin-top: 1em;
+    padding-top: 0.5em;
+    border-top: 0.5pt dotted #d8cfc4;
+}
+
+.citations-heading {
+    font-size: 0.65em;
+    color: #8a7e72;
+    margin-bottom: 0.3em;
+}
+
+.citations-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.8em;
+    color: #6b6057;
+}
+
+.citations-list li {
+    margin-bottom: 0.2em;
+}
+
+.confidence {
+    margin-left: 0.4em;
+    font-size: 0.7em;
+    letter-spacing: -0.05em;
+}
+
+.confidence.high {
+    color: #5a7b5a;
+}
+
+.confidence.regular {
+    color: #8a7e72;
+}
+
+.confidence.low {
+    color: #b0a090;
+}
+
+/* ── Sources & Bibliography ───────────────────────────────────────────────── */
+
+.backmatter-opener {
+    text-align: center;
+    margin-bottom: 1.5em;
+    padding-top: 2in;
+}
+
+.backmatter-title {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 1.6em;
+    font-weight: 400;
+}
+
+.sources-intro {
+    margin-bottom: 1.5em;
+}
+
+.sources-intro p {
+    font-style: italic;
+    color: #5c5147;
+}
+
+.source-entry {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 0.8em;
+}
+
+.source-number {
+    font-weight: 700;
+    color: #8a7e72;
+    width: 1.8em;
+    flex-shrink: 0;
+    text-align: right;
+    margin-right: 0.8em;
+}
+
+.source-title {
+    font-style: italic;
+    font-weight: 700;
+    color: #3d3630;
+    margin-bottom: 0.1em;
+    text-align: left;
+}
+
+.source-author,
+.source-pubinfo {
+    font-size: 0.9em;
+    color: #6b6057;
+    margin-bottom: 0;
+    text-align: left;
+}
+
+/* ── Name Index ───────────────────────────────────────────────────────────── */
+
+.name-index {
+    columns: 2;
+    column-gap: 1.5em;
+}
+
+.index-letter-group {
+    break-inside: avoid;
+    margin-bottom: 0.8em;
+}
+
+.index-letter {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 1.3em;
+    color: #6b4c3b;
+    border-bottom: 0.5pt solid #c4a66a;
+    padding-bottom: 0.15em;
+    margin-bottom: 0.3em;
+}
+
+.index-entry {
+    font-size: 0.85em;
+    line-height: 1.5;
+}
+
+.index-entry a {
+    display: flex;
+    align-items: baseline;
+}
+
+.index-name {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-weight: 500;
+}
+
+.index-dates {
+    font-size: 0.85em;
+    color: #8a7e72;
+    margin-left: 0.3em;
+    white-space: nowrap;
+}

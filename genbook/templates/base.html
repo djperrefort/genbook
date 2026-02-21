@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ tree.tree_name }}</title>
+    <link rel="stylesheet" href="{{ static_path }}/css/book.css">
+    <link rel="stylesheet" href="{{ static_path }}/css/typography.css">
+    <link rel="stylesheet" href="{{ static_path }}/css/layout.css">
+    <link rel="stylesheet" href="{{ static_path }}/css/decorative.css">
+    <link rel="stylesheet" href="{{ static_path }}/css/tree.css">
+</head>
+<body>
+{{ content | safe }}
+</body>
+</html>

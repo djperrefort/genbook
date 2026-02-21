@@ -1,0 +1,91 @@
+<!-- Chapter Opener -->
+<section class="chapter" id="chapter-{{ chapter_num }}">
+    <!-- Chapter title page -->
+    <div class="chapter-opener">
+        <div class="chapter-opener-ornament">❧</div>
+        <p class="chapter-number">Chapter {{ chapter_num }}</p>
+        <h2 class="chapter-title">{{ chapter.title }}</h2>
+        {% if chapter.subtitle %}
+        <p class="chapter-subtitle">{{ chapter.subtitle }}</p>
+        {% endif %}
+        <div class="chapter-rule">
+            <span class="rule-diamond">◆</span>
+        </div>
+    </div>
+
+    <!-- Family Tree Chart -->
+    {% if tree_chart %}
+    {{ tree_chart }}
+    {% endif %}
+
+    <!-- Chapter narrative -->
+    {% if chapter.narrative %}
+    <div class="chapter-narrative">
+        {% for paragraph in chapter.narrative.split('\n\n') %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Family Groups -->
+    {% for family in chapter.families %}
+    <div class="family-group">
+        <div class="family-header">
+            <h3 class="family-name">The {{ family.family_name }} Family</h3>
+            {% if family.marriage %}
+            <p class="family-marriage">
+                <span class="event-label">Married</span>
+                {{ family.marriage.date_display() }}
+                {% if family.marriage.place %} · {{ family.marriage.place.full_name() }}{% endif %}
+            </p>
+            {% endif %}
+        </div>
+
+        <!-- Parents Summary -->
+        <div class="family-parents">
+            {% if family.parent1 %}
+            <div class="parent-summary">
+                <span class="parent-role">{% if family.parent1.sex == 1 %}Husband{% else %}Wife{% endif %}</span>
+                <span class="parent-name">{{ family.parent1.full_name }}</span>
+                <span class="parent-dates">{{ family.parent1.lifespan }}</span>
+            </div>
+            {% endif %}
+            {% if family.parent2 %}
+            <div class="parent-summary">
+                <span class="parent-role">{% if family.parent2.sex == 1 %}Husband{% else %}Wife{% endif %}</span>
+                <span class="parent-name">{{ family.parent2.full_name }}</span>
+                <span class="parent-dates">{{ family.parent2.lifespan }}</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Children List -->
+        {% if family.children %}
+        <div class="family-children">
+            <h4 class="children-heading">Children</h4>
+            <ol class="children-list">
+                {% for child in family.children %}
+                <li class="child-entry">
+                    <span class="child-sex-marker {% if child.sex == 0 %}female{% elif child.sex == 1 %}male{% endif %}">
+                        {% if child.sex == 0 %}♀{% elif child.sex == 1 %}♂{% else %}◇{% endif %}
+                    </span>
+                    <a href="#person-{{ child.id }}" class="child-name">{{ child.full_name }}</a>
+                    {% if child.lifespan %}
+                    <span class="child-dates">({{ child.lifespan }})</span>
+                    {% endif %}
+                    {% if child.birth and child.birth.place %}
+                    <span class="child-birthplace">b. {{ child.birth.place.name }}</span>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <!-- Individual Biographies -->
+    {% for person in chapter.people %}
+    {% include 'individual.html' %}
+    {% endfor %}
+</section>

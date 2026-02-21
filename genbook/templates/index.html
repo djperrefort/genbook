@@ -1,0 +1,32 @@
+<!-- Index of Names -->
+<section class="index-section" id="index">
+  <div class="backmatter-opener">
+    <div class="chapter-opener-ornament">❧</div>
+    <h2 class="backmatter-title">Index of Names</h2>
+    <div class="chapter-rule">
+      <span class="rule-diamond">◆</span>
+    </div>
+  </div>
+
+  <div class="name-index">
+    {% for letter, people in index_entries.items() %}
+    <div class="index-letter-group">
+      <h3 class="index-letter">{{ letter }}</h3>
+      <div class="index-entries">
+        {% for person in people %}
+        <div class="index-entry">
+          <a href="#person-{{ person.id }}">
+                        <span class="index-name">
+                            {{ person.primary_name.formal_name() }}
+                        </span>
+            {% if person.lifespan %}
+            <span class="index-dates">({{ person.lifespan }})</span>
+            {% endif %}
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>

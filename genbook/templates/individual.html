@@ -1,0 +1,92 @@
+<!-- Individual Biography -->
+<article class="individual" id="person-{{ person.id }}">
+  <div class="individual-header">
+    <div class="individual-ornament">✦</div>
+    <h3 class="individual-name">{{ person.full_name }}</h3>
+    {% if person.lifespan %}
+    <p class="individual-lifespan">{{ person.lifespan }}</p>
+    {% endif %}
+  </div>
+
+  <!-- Vital Statistics -->
+  <div class="vital-stats">
+    {% if person.birth %}
+    <div class="vital-row">
+      <span class="vital-label">Born</span>
+      <span class="vital-value">
+                {{ person.birth.date_display() }}
+                {% if person.birth.place %} · {{ person.birth.place.full_name() }}{% endif %}
+            </span>
+    </div>
+    {% endif %}
+
+    {% if person.death %}
+    <div class="vital-row">
+      <span class="vital-label">Died</span>
+      <span class="vital-value">
+                {{ person.death.date_display() }}
+                {% if person.death.place %} · {{ person.death.place.full_name() }}{% endif %}
+                {% if person.death.description %}
+                <span class="vital-note">— {{ person.death.description }}</span>
+                {% endif %}
+            </span>
+    </div>
+    {% endif %}
+
+    {% if person.sex is not none %}
+    <div class="vital-row">
+      <span class="vital-label">Sex</span>
+      <span class="vital-value">{{ person.sex_display }}</span>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Life Events Timeline -->
+  {% if person.events %}
+  <div class="events-timeline">
+    <h4 class="events-heading">Life Events</h4>
+    {% for event in person.events %}
+    <div class="event-entry">
+      <div class="event-date">{{ event.date_display() }}</div>
+      <div class="event-details">
+        <span class="event-type">{{ event.event_type }}</span>
+        {% if event.description %}
+        <p class="event-description">{{ event.description }}</p>
+        {% endif %}
+        {% if event.place %}
+        <span class="event-place">{{ event.place.full_name() }}</span>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Biography -->
+  {% if person.biography %}
+  <div class="biography">
+    {% for paragraph in person.biography.split('\n\n') %}
+    <p>{{ paragraph }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Citations -->
+  {% if person.citations %}
+  <div class="person-citations">
+    <h4 class="citations-heading">Sources</h4>
+    <ul class="citations-list">
+      {% for cite in person.citations %}
+      <li>
+        <em>{{ cite.source.title }}</em>
+        {% if cite.page_or_reference %} — {{ cite.page_or_reference }}{% endif %}
+        {% if cite.confidence == 2 %}<span class="confidence high" title="High confidence">●●●</span>
+        {% elif cite.confidence == 1 %}<span class="confidence regular" title="Regular confidence">●●○</span>
+        {% else %}<span class="confidence low" title="Low confidence">●○○</span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</article>

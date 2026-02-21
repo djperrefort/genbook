@@ -1,0 +1,237 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   DECORATIVE.CSS — Color palette, ornamental elements, borders, and accents
+   ═══════════════════════════════════════════════════════════════════════════
+
+   COLOR PALETTE — "Heirloom Warmth"
+   ─────────────────────────────────
+   Background:   #faf8f5  (warm white / cream)
+   Text primary: #2c2520  (deep walnut)
+   Text body:    #3d3630  (dark earth)
+   Text muted:   #5c5147  (stone)
+   Text light:   #8a7e72  (driftwood)
+   Accent gold:  #c4a66a  (antique gold)
+   Accent brown: #6b4c3b  (chestnut)
+   Border light: #d8cfc4  (linen)
+   Border warm:  #e2dbd2  (parchment)
+   Panel bg:     #faf8f5  (alabaster)
+   Female:       #9e6b7b  (dusty rose)
+   Male:         #5a7b9e  (slate blue)
+   Success:      #5a7b5a  (sage)
+
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Global Background ────────────────────────────────────────────────────── */
+
+body {
+    background: #ffffff;
+}
+
+/* ── Decorative Page Borders (applied selectively) ────────────────────────── */
+
+/* Ornamental rule used between sections */
+.section-divider {
+    text-align: center;
+    margin: 1.5em 0;
+    color: #c4a66a;
+    font-size: 0.9em;
+    letter-spacing: 0.3em;
+}
+
+.section-divider::before,
+.section-divider::after {
+    content: "───";
+    font-size: 0.6em;
+    vertical-align: middle;
+    color: #d8cfc4;
+    letter-spacing: 0.1em;
+}
+
+.section-divider::before {
+    margin-right: 0.6em;
+}
+
+.section-divider::after {
+    margin-left: 0.6em;
+}
+
+/* ── Ornamental Corner Pieces (for special pages) ─────────────────────────── */
+
+.ornate-frame {
+    position: relative;
+    padding: 0.5in;
+}
+
+.ornate-frame::before,
+.ornate-frame::after {
+    content: "❧";
+    position: absolute;
+    color: #c4a66a;
+    font-size: 1.2em;
+}
+
+.ornate-frame::before { top: 0.3in; left: 0.3in; }
+.ornate-frame::after  { bottom: 0.3in; right: 0.3in; transform: rotate(180deg); }
+
+/* ── Decorative Rules ─────────────────────────────────────────────────────── */
+
+.rule-thin {
+    height: 0.25pt;
+    background: #d8cfc4;
+    border: none;
+    margin: 1em 0;
+}
+
+.rule-thick {
+    height: 1pt;
+    background: #c4a66a;
+    border: none;
+    margin: 1.2em 0;
+}
+
+.rule-ornate {
+    text-align: center;
+    margin: 1.2em 0;
+    border: none;
+    height: auto;
+}
+
+.rule-ornate::after {
+    content: "✦  ·  ✦  ·  ✦";
+    font-size: 0.6em;
+    color: #c4a66a;
+    letter-spacing: 0.15em;
+}
+
+/* ── Accent Boxes ─────────────────────────────────────────────────────────── */
+
+.accent-box {
+    border: 0.5pt solid #c4a66a;
+    padding: 0.8em 1em;
+    margin: 1em 0;
+    background: #fdfcfa;
+}
+
+.accent-box-title {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 0.85em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #6b4c3b;
+    margin-bottom: 0.4em;
+}
+
+/* ── Pull Quotes (for notable quotes from family members) ─────────────────── */
+
+.pull-quote {
+    text-align: center;
+    margin: 1.5em 1.5in;
+    padding: 0.8em 0;
+    border-top: 0.5pt solid #c4a66a;
+    border-bottom: 0.5pt solid #c4a66a;
+}
+
+.pull-quote p {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 1.15em;
+    font-style: italic;
+    color: #5c5147;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.pull-quote-attribution {
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+    font-size: 0.75em;
+    font-weight: 300;
+    font-style: normal !important;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #8a7e72;
+    margin-top: 0.5em;
+}
+
+/* ── Photo Frames ─────────────────────────────────────────────────────────── */
+
+.photo-frame {
+    border: 0.5pt solid #d8cfc4;
+    padding: 3pt;
+    background: #ffffff;
+    box-shadow: 0 0 0 0.5pt #e8e2da;
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.photo-frame .caption {
+    padding: 0.4em 0.2em 0.2em;
+    font-size: 0.8em;
+}
+
+/* ── Generation Markers ───────────────────────────────────────────────────── */
+
+.generation-badge {
+    display: inline-block;
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+    font-size: 0.6em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #ffffff;
+    background: #6b4c3b;
+    padding: 0.2em 0.6em;
+    border-radius: 1pt;
+}
+
+/* ── Separator Ornaments ──────────────────────────────────────────────────── */
+
+.ornament-fleuron {
+    text-align: center;
+    color: #c4a66a;
+    font-size: 1.2em;
+    margin: 1.2em 0;
+}
+
+.ornament-dots {
+    text-align: center;
+    color: #d8cfc4;
+    font-size: 0.8em;
+    letter-spacing: 0.5em;
+    margin: 1em 0;
+}
+
+.ornament-dots::after {
+    content: "· · ·";
+}
+
+/* ── Special highlight for deceased in wartime ────────────────────────────── */
+
+.individual.memorial {
+    border-left: 2pt solid #6b4c3b;
+    padding-left: 0.8em;
+}
+
+.individual.memorial .individual-ornament {
+    color: #6b4c3b;
+}
+
+/* ── Print-specific color overrides ───────────────────────────────────────── */
+
+@media print {
+    body {
+        background: none;
+    }
+
+    .cover-page {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .family-group {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

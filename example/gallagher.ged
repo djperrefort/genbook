@@ -1,0 +1,256 @@
+0 HEAD
+1 SOUR GedcomExample
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @S1@ SOUR
+1 TITL Parish Records of Schull, County Cork
+1 AUTH Diocese of Cork and Ross
+1 PUBL Microfilm held at National Library of Ireland, Dublin
+0 @S2@ SOUR
+1 TITL United States Federal Census, 1870
+1 AUTH U.S. Census Bureau
+1 PUBL National Archives and Records Administration, Washington, D.C.
+0 @S3@ SOUR
+1 TITL Massachusetts Vital Records to 1915
+1 AUTH Commonwealth of Massachusetts
+1 PUBL New England Historic Genealogical Society, Boston
+0 @S4@ SOUR
+1 TITL Gallagher Family Bible
+1 AUTH Private collection, Margaret Gallagher Walsh
+0 @I1@ INDI
+1 NAME Séamus /Gallagher/
+2 GIVN Séamus
+2 SURN Gallagher
+1 SEX M
+1 BIRT
+2 DATE 12 MAR 1815
+2 PLAC Schull, County Cork, Ireland
+1 DEAT
+2 DATE 3 NOV 1882
+2 PLAC Boston, Suffolk, Massachusetts, USA
+1 OCCU
+2 TYPE Farmer
+2 DATE BEF 1847
+2 PLAC Schull, County Cork, Ireland
+1 OCCU
+2 TYPE Dock Worker
+2 DATE FROM 1848 TO 1875
+2 PLAC Boston, Suffolk, Massachusetts, USA
+1 IMMI
+2 DATE 1847
+2 PLAC Boston, Suffolk, Massachusetts, USA
+1 SOUR @S1@
+2 PAGE Baptismal register, Schull parish, 1815, entry 47
+1 SOUR @S4@
+0 @I2@ INDI
+1 NAME Aoife /Brennan/
+2 GIVN Aoife
+2 SURN Brennan
+1 SEX F
+1 BIRT
+2 DATE ABT 1818
+2 PLAC Skibbereen, County Cork, Ireland
+1 DEAT
+2 DATE 22 JAN 1891
+2 PLAC Boston, Suffolk, Massachusetts, USA
+1 SOUR @S1@
+2 PAGE Marriage register, Schull parish, 1839, entry 12
+0 @I3@ INDI
+1 NAME Patrick /Gallagher/
+2 GIVN Patrick
+2 SURN Gallagher
+1 SEX M
+1 BIRT
+2 DATE 8 FEB 1840
+2 PLAC Schull, County Cork, Ireland
+1 DEAT
+2 DATE 17 SEP 1918
+2 PLAC Dorchester, Suffolk, Massachusetts, USA
+1 OCCU
+2 TYPE Bricklayer
+2 DATE FROM 1862 TO 1910
+2 PLAC Boston, Suffolk, Massachusetts, USA
+1 SOUR @S2@
+2 PAGE 1870 Census, Boston Ward 8, dwelling 142, family 203
+1 SOUR @S4@
+0 @I4@ INDI
+1 NAME Brigid /Gallagher/
+2 GIVN Brigid
+2 SURN Gallagher
+1 SEX F
+1 BIRT
+2 DATE 1842
+2 PLAC Schull, County Cork, Ireland
+1 DEAT
+2 DATE 5 MAR 1843
+2 PLAC Schull, County Cork, Ireland
+2 TYPE Famine-related illness
+1 SOUR @S1@
+0 @I5@ INDI
+1 NAME Cormac /Gallagher/
+2 GIVN Cormac
+2 SURN Gallagher
+1 SEX M
+1 BIRT
+2 DATE 19 JUN 1845
+2 PLAC Schull, County Cork, Ireland
+1 DEAT
+2 DATE 1847
+2 PLAC At sea, Atlantic crossing
+2 TYPE Lost during emigration voyage
+1 SOUR @S4@
+0 @I6@ INDI
+1 NAME Mary /Gallagher/
+2 GIVN Mary
+2 SURN Gallagher
+1 SEX F
+1 BIRT
+2 DATE 3 DEC 1848
+2 PLAC Boston, Suffolk, Massachusetts, USA
+1 DEAT
+2 DATE 11 APR 1932
+2 PLAC Brookline, Norfolk, Massachusetts, USA
+1 SOUR @S3@
+0 @I7@ INDI
+1 NAME Thomas /Gallagher/
+2 GIVN Thomas
+2 SURN Gallagher
+1 SEX M
+1 BIRT
+2 DATE 27 AUG 1851
+2 PLAC Boston, Suffolk, Massachusetts, USA
+1 DEAT
+2 DATE 9 OCT 1924
+2 PLAC South Boston, Suffolk, Massachusetts, USA
+1 OCCU
+2 TYPE Ironworker
+2 DATE FROM 1870 TO 1920
+2 PLAC South Boston, Suffolk, Massachusetts, USA
+1 SOUR @S2@
+0 @I8@ INDI
+1 NAME Margaret /O'Sullivan/
+2 GIVN Margaret
+2 SURN O'Sullivan
+1 SEX F
+1 BIRT
+2 DATE 14 MAY 1843
+2 PLAC Bantry, County Cork, Ireland
+1 DEAT
+2 DATE 30 DEC 1911
+2 PLAC Dorchester, Suffolk, Massachusetts, USA
+1 IMMI
+2 DATE 1860
+2 PLAC Boston, Suffolk, Massachusetts, USA
+1 SOUR @S2@
+0 @I9@ INDI
+1 NAME James /Gallagher/
+2 GIVN James
+2 SURN Gallagher
+1 SEX M
+1 BIRT
+2 DATE 1 MAR 1866
+2 PLAC Boston, Suffolk, Massachusetts, USA
+1 DEAT
+2 DATE 22 NOV 1943
+2 PLAC Dorchester, Suffolk, Massachusetts, USA
+1 OCCU
+2 TYPE Foreman, Boston & Albany Railroad
+2 DATE FROM 1890 TO 1935
+2 PLAC Boston, Suffolk, Massachusetts, USA
+1 EDUC
+2 TYPE Boston Latin School
+2 DATE 1882
+1 SOUR @S3@
+0 @I10@ INDI
+1 NAME Catherine /Gallagher/
+2 GIVN Catherine
+2 SURN Gallagher
+1 SEX F
+1 BIRT
+2 DATE 15 SEP 1868
+2 PLAC Boston, Suffolk, Massachusetts, USA
+1 DEAT
+2 DATE 4 JUL 1950
+2 PLAC Quincy, Norfolk, Massachusetts, USA
+1 SOUR @S3@
+0 @I11@ INDI
+1 NAME Rose /Flanagan/
+2 GIVN Rose
+2 SURN Flanagan
+1 SEX F
+1 BIRT
+2 DATE 9 OCT 1870
+2 PLAC Lowell, Middlesex, Massachusetts, USA
+1 DEAT
+2 DATE 18 FEB 1952
+2 PLAC Dorchester, Suffolk, Massachusetts, USA
+1 SOUR @S3@
+0 @I12@ INDI
+1 NAME William /Walsh/
+2 GIVN William
+2 SURN Walsh
+1 SEX M
+1 BIRT
+2 DATE 20 JUL 1844
+2 PLAC Waterford, County Waterford, Ireland
+1 DEAT
+2 DATE 3 FEB 1920
+2 PLAC Brookline, Norfolk, Massachusetts, USA
+1 OCCU
+2 TYPE Grocer
+2 DATE FROM 1870 TO 1915
+2 PLAC Brookline, Norfolk, Massachusetts, USA
+1 SOUR @S2@
+0 @I13@ INDI
+1 NAME Margaret /Gallagher/
+2 GIVN Margaret
+2 SURN Gallagher
+2 TYPE aka
+1 NAME Margaret /Walsh/
+2 GIVN Margaret
+2 SURN Walsh
+2 TYPE birth
+1 SEX F
+1 BIRT
+2 DATE 12 APR 1873
+2 PLAC Brookline, Norfolk, Massachusetts, USA
+1 DEAT
+2 DATE 8 AUG 1960
+2 PLAC Brookline, Norfolk, Massachusetts, USA
+1 SOUR @S3@
+1 SOUR @S4@
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 MARR
+2 DATE 6 JUN 1839
+2 PLAC Schull, County Cork, Ireland
+1 CHIL @I3@
+1 CHIL @I4@
+1 CHIL @I5@
+1 CHIL @I6@
+1 CHIL @I7@
+0 @F2@ FAM
+1 HUSB @I3@
+1 WIFE @I8@
+1 MARR
+2 DATE 18 NOV 1865
+2 PLAC Boston, Suffolk, Massachusetts, USA
+1 CHIL @I9@
+1 CHIL @I10@
+0 @F3@ FAM
+1 HUSB @I12@
+1 WIFE @I6@
+1 MARR
+2 DATE 4 OCT 1871
+2 PLAC Brookline, Norfolk, Massachusetts, USA
+1 CHIL @I13@
+0 @F4@ FAM
+1 HUSB @I9@
+1 WIFE @I11@
+1 MARR
+2 DATE 15 JUN 1893
+2 PLAC Dorchester, Suffolk, Massachusetts, USA
+0 TRLR

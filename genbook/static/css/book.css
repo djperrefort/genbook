@@ -1,0 +1,203 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   BOOK.CSS — Page Setup, Prince-specific rules, and global print layout
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Page Defaults ────────────────────────────────────────────────────────── */
+
+@page {
+    size: 6in 9in;  /* Standard trade book size */
+    margin-top: 0.85in;
+    margin-bottom: 0.75in;
+    margin-inside: 0.875in;   /* Gutter — wider for binding */
+    margin-outside: 0.625in;
+
+    /* Running footer with page numbers */
+    @bottom-center {
+        content: counter(page);
+        font-family: "Cormorant Garamond", "Georgia", serif;
+        font-size: 9pt;
+        color: #5c5147;
+    }
+}
+
+/* ── Named pages ──────────────────────────────────────────────────────────── */
+
+/* Cover: no margins, no headers/footers */
+@page cover {
+    margin: 0;
+    @bottom-center {
+        content: none;
+    }
+}
+
+/* Frontmatter: roman numeral page numbers */
+@page frontmatter {
+    @bottom-center {
+        content: counter(page, lower-roman);
+        font-family: "Cormorant Garamond", "Georgia", serif;
+        font-size: 9pt;
+        color: #5c5147;
+    }
+}
+
+/* Blank pages — no headers/footers */
+@page blank {
+    @bottom-center {
+        content: none;
+    }
+}
+
+/* Chapter openers — no page number */
+@page chapter-start {
+    @bottom-center {
+        content: none;
+    }
+}
+
+/* Left (verso) pages — running header */
+@page :left {
+    @top-left {
+        content: string(book-title);
+        font-family: "Cormorant Garamond", "Georgia", serif;
+        font-size: 8pt;
+        font-style: italic;
+        color: #8a7e72;
+        letter-spacing: 0.05em;
+    }
+}
+
+/* Right (recto) pages — running header */
+@page :right {
+    @top-right {
+        content: string(chapter-title);
+        font-family: "Cormorant Garamond", "Georgia", serif;
+        font-size: 8pt;
+        font-style: italic;
+        color: #8a7e72;
+        letter-spacing: 0.05em;
+    }
+}
+
+/* ── Page assignments ─────────────────────────────────────────────────────── */
+
+.cover-page {
+    page: cover;
+}
+
+.half-title-page {
+    page: blank;
+}
+
+.title-page {
+    page: frontmatter;
+}
+
+.colophon-page {
+    page: frontmatter;
+}
+
+.dedication-page {
+    page: frontmatter;
+}
+
+.toc-page {
+    page: frontmatter;
+}
+
+/* ── String sets for running headers ──────────────────────────────────────── */
+
+.cover-title {
+    string-set: book-title content();
+}
+
+.chapter-title {
+    string-set: chapter-title content();
+}
+
+/* ── Page break controls ──────────────────────────────────────────────────── */
+
+.cover-page,
+.half-title-page,
+.title-page,
+.colophon-page,
+.dedication-page,
+.toc-page {
+    page-break-before: always;
+    page-break-after: always;
+}
+
+.chapter {
+    page-break-before: right; /* Chapters always start on recto (right) page */
+}
+
+.chapter-opener {
+    page: chapter-start;
+    page-break-after: always;
+}
+
+.individual {
+    page-break-inside: avoid;
+    page-break-before: auto;
+}
+
+.family-group {
+    page-break-inside: avoid;
+}
+
+/* Avoid orphans and widows */
+p {
+    orphans: 3;
+    widows: 3;
+}
+
+/* ── Counter resets ───────────────────────────────────────────────────────── */
+
+.half-title-page {
+    counter-reset: page 1;
+}
+
+/* Reset to arabic numbering at first chapter */
+.chapter:first-of-type {
+    counter-reset: page 1;
+}
+
+/* ── Footnotes (Prince-specific) ──────────────────────────────────────────── */
+
+.footnote {
+    float: footnote;
+    font-size: 8pt;
+    line-height: 1.4;
+    color: #5c5147;
+}
+
+::footnote-call {
+    content: counter(footnote);
+    font-size: 6pt;
+    vertical-align: super;
+    line-height: none;
+}
+
+::footnote-marker {
+    content: counter(footnote) ". ";
+    font-size: 8pt;
+}
+
+/* ── Cross-references (Prince-specific) ───────────────────────────────────── */
+
+a[href^="#"]::after {
+    content: " (p.\00a0" target-counter(attr(href), page) ")";
+    font-style: italic;
+    font-size: 0.85em;
+    color: #8a7e72;
+}
+
+/* Disable page refs in TOC — handled by leader dots */
+.toc a[href]::after {
+    content: target-counter(attr(href), page);
+    font-style: normal;
+    color: #3d3630;
+}
+
+.toc .toc-frontmatter a[href]::after {
+    content: target-counter(attr(href), page, lower-roman);
+}

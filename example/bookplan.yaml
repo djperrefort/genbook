@@ -1,0 +1,118 @@
+sections:
+
+  - type: cover
+    subtitle: "From County Cork, Ireland to the New World"
+    date_range: "1815 – Present"
+
+  - type: frontmatter
+    author: "Margaret Gallagher Walsh"
+    year: 2025
+    dedication: |
+      For Séamus and Aoife,
+      who left everything they knew
+      so that we might have everything we do.
+    description: |
+      Tracing the descendants of
+      Séamus Gallagher & Aoife Brennan
+      of County Cork, Ireland
+    colophon: |
+      This book was compiled from parish records, census data, family
+      documents, and oral histories gathered over twenty years of research.
+
+      Every effort has been made to ensure the accuracy of the information
+      contained herein. Corrections and additions are welcome and may be
+      directed to the Gallagher Family History Project.
+
+  - type: chapter
+    title: "The Old Country"
+    subtitle: "Schull, County Cork · 1815–1847"
+    narrative: |
+      Séamus Gallagher was born on the 12th of March, 1815, in the parish
+      of Schull on the Mizen Peninsula, the westernmost reach of County
+      Cork. His father farmed a modest holding of rocky hillside land
+      overlooking Roaringwater Bay — twelve acres that barely sustained
+      the family in good years and could not sustain them at all in bad ones.
+
+      It was here that Séamus met Aoife Brennan of nearby Skibbereen.
+      They married on the 6th of June, 1839, at the parish church in Schull.
+      Their first child, Patrick, arrived the following February. Two more
+      children followed in quick succession: Brigid in 1842 and Cormac in 1845.
+
+      Then came the blight. The potato crop failed catastrophically in 1845
+      and again in 1846. Schull was among the hardest-hit parishes in all
+      of Ireland. The Gallaghers held on through the winter of 1846–47,
+      but by spring Séamus had made the agonising decision to leave. Little
+      Brigid had already been lost to famine-related illness in March of 1843.
+      The family scraped together passage money and boarded a coffin ship
+      bound for Boston. Cormac, just two years old, did not survive the crossing.
+    families:
+      - "@F1@"
+    people:
+      - "@I1@"
+      - "@I2@"
+      - "@I4@"
+      - "@I5@"
+
+  - type: chapter
+    title: "A New Shore"
+    subtitle: "Boston, Massachusetts · 1847–1870"
+    narrative: |
+      The Gallaghers arrived in Boston harbour in the autumn of 1847,
+      carrying almost nothing. Séamus found work on the docks within days —
+      gruelling labour, but steady. The family settled in the crowded
+      tenements of the North End alongside thousands of other Famine
+      refugees.
+
+      Patrick, the eldest son, grew up fast. By sixteen he was apprenticed
+      to a bricklayer, a trade that would serve him well as Boston expanded
+      outward from its colonial core. In 1860 he met Margaret O'Sullivan,
+      newly arrived from Bantry, at a parish dance. They married in November
+      of 1865, after the war, and settled in Dorchester.
+
+      Two more children were born to Séamus and Aoife in Boston: Mary in
+      December 1848 and Thomas in August 1851. The family was rebuilding
+      itself, brick by brick, in a new land.
+    families:
+      - "@F1@"
+      - "@F2@"
+    people:
+      - "@I3@"
+      - "@I8@"
+      - "@I6@"
+      - "@I7@"
+
+  - type: chapter
+    title: "Putting Down Roots"
+    subtitle: "The Next Generation · 1870–1920"
+    narrative: |
+      By 1870 the Gallagher name was woven into the fabric of working-class
+      Boston. Patrick and Margaret's children — James and Catherine — were
+      the first generation born to parents who had themselves grown up in
+      America. James attended Boston Latin School and rose to become a
+      foreman on the Boston & Albany Railroad, a position of real authority
+      for an Irish-American of his era.
+
+      Mary Gallagher married William Walsh, a grocer from Waterford who had
+      established a successful shop in Brookline. Their daughter Margaret
+      would become the keeper of the Gallagher family Bible and the oral
+      traditions that made this book possible.
+
+      James married Rose Flanagan of Lowell in June of 1893 at the parish
+      church in Dorchester. Séamus and Aoife's line was now firmly established
+      in the New World, three generations deep and still growing.
+    families:
+      - "@F2@"
+      - "@F3@"
+      - "@F4@"
+    people:
+      - "@I9@"
+      - "@I10@"
+      - "@I11@"
+      - "@I12@"
+      - "@I13@"
+
+  - type: sources
+    introduction: |
+      The following sources were consulted in the preparation of this
+      family history. Each entry is referenced throughout the text by
+      citations accompanying the relevant biographical entries.

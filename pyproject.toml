@@ -1,0 +1,19 @@
+[project]
+name = "genbook"
+version = "0.0.0"
+description = "Automatically generate geneology books from GEDCOM files."
+authors = [{ name = "Daniel Perrefort" }]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2 (>=3.1.6,<4.0.0)",
+    "pyyaml (>=6.0.3,<7.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[project.scripts]
+genbook = "genbook.__main__:main"

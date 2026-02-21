@@ -1,0 +1,60 @@
+<!-- Half Title Page -->
+<section class="half-title-page">
+  <div class="half-title-content">
+    <h1 class="half-title">{{ tree.tree_name }}</h1>
+  </div>
+</section>
+
+<!-- Full Title Page -->
+<section class="title-page">
+  <div class="title-ornament-top">✦ ✦ ✦</div>
+  <div class="title-content">
+    <p class="title-supertitle">A Genealogical History</p>
+    <h1 class="title-main">{{ tree.tree_name }}</h1>
+    <div class="title-rule"></div>
+    <p class="title-description">
+      Tracing the descendants of<br>
+      <strong>Séamus Gallagher</strong> &amp; <strong>Aoife Brennan</strong><br>
+      of County Cork, Ireland
+    </p>
+    <p class="title-compiled">
+      Compiled and written by<br>
+      <em>[Author Name]</em>
+    </p>
+    <p class="title-year">{{ year }}</p>
+  </div>
+  <div class="title-ornament-bottom">✦ ✦ ✦</div>
+</section>
+
+<!-- Copyright / Colophon Page -->
+<section class="colophon-page">
+  <div class="colophon-content">
+    <p>&copy; {{ year }} [Author Name]. All rights reserved.</p>
+    <p>
+      This book was compiled from parish records, census data, family documents,
+      and oral histories gathered over [number] years of research.
+    </p>
+    <p>
+      Every effort has been made to ensure the accuracy of the information
+      contained herein. Corrections and additions are welcome and may be
+      directed to [contact information].
+    </p>
+    <p class="colophon-edition">First Edition — {{ year }}</p>
+    <p class="colophon-typeset">
+      Typeset in Cormorant Garamond and Lato.<br>
+      Printed and bound by [Printer Name].
+    </p>
+  </div>
+</section>
+
+<!-- Dedication Page -->
+<section class="dedication-page">
+  <div class="dedication-content">
+    <p class="dedication-text">
+      <em>For Séamus and Aoife,<br>
+        who left everything they knew<br>
+        so that we might have everything we do.</em>
+    </p>
+    <p class="dedication-ornament">❦</p>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+<!-- Sources & Bibliography -->
+<section class="sources-section" id="sources">
+  <div class="backmatter-opener">
+    <div class="chapter-opener-ornament">❧</div>
+    <h2 class="backmatter-title">Sources &amp; Bibliography</h2>
+    <div class="chapter-rule">
+      <span class="rule-diamond">◆</span>
+    </div>
+  </div>
+
+  <div class="sources-intro">
+    <p>
+      The following sources were consulted in the preparation of this family history.
+      Each entry is referenced throughout the text by citations accompanying the
+      relevant biographical entries.
+    </p>
+  </div>
+
+  <div class="sources-list">
+    {% for source in sources %}
+    <div class="source-entry">
+      <p class="source-number">{{ loop.index }}.</p>
+      <div class="source-details">
+        <p class="source-title">{{ source.title }}</p>
+        {% if source.author %}
+        <p class="source-author">{{ source.author }}</p>
+        {% endif %}
+        {% if source.pubinfo %}
+        <p class="source-pubinfo">{{ source.pubinfo }}</p>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>

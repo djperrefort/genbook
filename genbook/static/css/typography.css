@@ -1,0 +1,165 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   TYPOGRAPHY.CSS — Font choices, sizes, leading, and text styles
+   ═══════════════════════════════════════════════════════════════════════════
+
+   Font pairing:
+   - Cormorant Garamond: Headings, display text, ornamental use
+   - Lato (or system sans): Body text, captions, metadata
+
+   For print, embed these fonts or use system alternatives:
+   - Georgia / Garamond → serif fallback
+   - Helvetica Neue → sans fallback
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Font imports (for preview; use embedded fonts for final print) ──────── */
+/* Uncomment if you want to use Google Fonts for screen preview:
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap');
+*/
+
+/* ── Base Typography ──────────────────────────────────────────────────────── */
+
+html {
+    font-size: 9pt;
+}
+
+body {
+    font-family: "Lato", "Helvetica Neue", "Helvetica", Arial, sans-serif;
+    font-weight: 300;
+    line-height: 1.65;
+    color: #2c2520;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ── Headings ─────────────────────────────────────────────────────────────── */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #2c2520;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 2.4em;
+}
+
+h2 {
+    font-size: 1.8em;
+}
+
+h3 {
+    font-size: 1.35em;
+}
+
+h4 {
+    font-size: 1.05em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+}
+
+/* ── Body Text ────────────────────────────────────────────────────────────── */
+
+p {
+    margin-top: 0;
+    margin-bottom: 0.65em;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+
+/* First paragraph after a heading — no indent, drop cap style */
+h2 + .chapter-narrative p:first-child,
+h3 + .biography p:first-child,
+.chapter-narrative p:first-child {
+    text-indent: 0;
+}
+
+.chapter-narrative p:first-child::first-letter,
+.biography p:first-child::first-letter {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 3.2em;
+    float: left;
+    line-height: 0.8;
+    margin-right: 0.08em;
+    margin-top: 0.05em;
+    color: #6b4c3b;
+    font-weight: 600;
+}
+
+/* Subsequent paragraphs — text indent */
+.chapter-narrative p + p,
+.biography p + p {
+    text-indent: 1.5em;
+    margin-top: 0;
+}
+
+/* ── Emphasis & Inline Styles ─────────────────────────────────────────────── */
+
+strong {
+    font-weight: 700;
+    color: #2c2520;
+}
+
+em {
+    font-style: italic;
+}
+
+/* Small caps for dates and labels */
+.small-caps {
+    font-variant: small-caps;
+    letter-spacing: 0.05em;
+}
+
+/* ── Links (for cross-references in print) ────────────────────────────────── */
+
+a {
+    color: #5a3e2b;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ── Lists ────────────────────────────────────────────────────────────────── */
+
+ol, ul {
+    margin-left: 1.5em;
+    padding-left: 0;
+}
+
+li {
+    margin-bottom: 0.3em;
+}
+
+/* ── Blockquotes ──────────────────────────────────────────────────────────── */
+
+blockquote {
+    margin: 1.2em 2em;
+    font-style: italic;
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 1.05em;
+    color: #5c5147;
+    border-left: 2pt solid #c4b5a4;
+    padding-left: 1em;
+}
+
+/* ── Captions & Metadata ──────────────────────────────────────────────────── */
+
+.caption {
+    font-size: 0.85em;
+    font-style: italic;
+    color: #6b6057;
+    text-align: center;
+    margin-top: 0.5em;
+}
+
+.metadata {
+    font-size: 0.8em;
+    color: #8a7e72;
+    letter-spacing: 0.03em;
+}

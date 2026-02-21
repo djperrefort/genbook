@@ -1,0 +1,466 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   TREE.CSS — Horizontal ancestor (pedigree) chart layout
+   ═══════════════════════════════════════════════════════════════════════════
+
+   Layout direction: LEFT → RIGHT
+     Focal person (left) → Parents → Grandparents → Great-grandparents…
+
+   Structure:
+     .tree-spread                — page container (can span up to 2 pages)
+       .tree-header              — "Ancestors of..." title
+       .tree-container           — positions the recursive tree, centers focal
+         .tree-node              — one person + their two parent nodes
+           .tree-card-wrap       — holds the person card
+             .tree-person        — styled person box
+           .tree-ancestors       — flexbox column holding the two parent nodes
+             .tree-node          — parent1 (top)
+             .tree-node          — parent2 (bottom)
+
+   Each generation doubles the node count (1 → 2 → 4 → 8 → 16).
+   gen-depth-N classes on .tree-container scale density accordingly.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Tree Spread — can span 2 pages ───────────────────────────────────────── */
+
+.tree-spread {
+    page-break-before: always;
+    page-break-after: always;
+    page-break-inside: auto;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Tree Header ──────────────────────────────────────────────────────────── */
+
+.tree-header {
+    text-align: center;
+    margin-bottom: 0.8em;
+    padding-bottom: 0.5em;
+    border-bottom: 0.5pt solid #c4a66a;
+}
+
+.tree-label {
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+    font-size: 0.65em;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: #8a7e72;
+    margin-bottom: 0.1em;
+}
+
+.tree-root-name {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 1.4em;
+    font-weight: 500;
+    color: #2c2520;
+    margin: 0.1em 0;
+}
+
+.tree-root-dates {
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+    font-size: 0.75em;
+    font-weight: 300;
+    color: #8a7e72;
+    letter-spacing: 0.08em;
+}
+
+/* ── Tree Container — centers the focal person vertically ─────────────────── */
+
+.tree-container {
+    display: flex;
+    align-items: center;       /* vertical centering of focal person */
+    justify-content: flex-start;
+    min-height: 5in;           /* give the tree room to breathe */
+    overflow: visible;
+}
+
+/* ── Tree Node — one person + their ancestors ─────────────────────────────── */
+
+.tree-node {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* ── Card Wrapper — holds the person card, acts as connector anchor ───────── */
+
+.tree-card-wrap {
+    display: flex;
+    align-items: center;
+    position: relative;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+/* ── Person Card ──────────────────────────────────────────────────────────── */
+
+.tree-person {
+    border: 0.5pt solid #d8cfc4;
+    background: #fdfcfa;
+    padding: 0.3em 0.5em;
+    text-align: center;
+    white-space: nowrap;
+    position: relative;
+}
+
+.tree-person.female {
+    border-left: 2.5pt solid #9e6b7b;
+}
+
+.tree-person.male {
+    border-left: 2.5pt solid #5a7b9e;
+}
+
+.tree-person.tree-unknown {
+    border-left: 2.5pt solid #d8cfc4;
+    color: #b0a090;
+    font-style: italic;
+}
+
+/* Focal person — emphasized */
+.tree-person.tree-focal {
+    border: 1pt solid #c4a66a;
+    background: #faf6ee;
+    padding: 0.4em 0.65em;
+    box-shadow: 0 0 0 1.5pt #f0e8d8;
+}
+
+.tree-person .tree-name {
+    display: block;
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-weight: 600;
+    font-size: 0.8em;
+    color: #2c2520;
+    text-decoration: none;
+    line-height: 1.25;
+}
+
+.tree-person.tree-focal .tree-name {
+    font-size: 0.9em;
+}
+
+.tree-person .tree-dates {
+    display: block;
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+    font-size: 0.55em;
+    font-weight: 300;
+    color: #8a7e72;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+}
+
+.tree-person .tree-dates-inline {
+    font-family: "Lato", "Helvetica Neue", sans-serif;
+    font-size: 0.55em;
+    font-weight: 300;
+    color: #8a7e72;
+    margin-left: 0.3em;
+}
+
+/* Compact cards for deep generations */
+.tree-person.compact {
+    padding: 0.12em 0.25em;
+    border-width: 0.4pt;
+    border-left-width: 1.5pt;
+}
+
+.tree-person.compact .tree-name {
+    font-size: 0.6em;
+    display: inline;
+}
+
+.tree-person.compact .tree-dates-inline {
+    font-size: 0.45em;
+}
+
+/* ── Ancestors Container — the two parents stacked vertically ─────────────── */
+
+.tree-ancestors {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    margin-left: 0;
+    padding-left: 1.4em;      /* room for connector lines */
+}
+
+/* Space between the two parent branches */
+.tree-ancestors > .tree-node {
+    margin: 0.25em 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CONNECTOR LINES
+   ═══════════════════════════════════════════════════════════════════════════
+
+   For each node with parents:
+     1. A horizontal line extends RIGHT from the person card
+     2. A vertical line spans the gap between the two parent branches
+     3. Each parent has a horizontal line extending LEFT to the vertical
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Horizontal line from person card rightward to the vertical */
+.tree-node.has-parents > .tree-card-wrap::after {
+    content: "";
+    position: absolute;
+    right: -0.7em;
+    top: 50%;
+    width: 0.7em;
+    height: 0;
+    border-top: 0.5pt solid #c4b5a4;
+}
+
+/* 2. Vertical line spanning from parent1 center to parent2 center */
+.tree-ancestors::before {
+    content: "";
+    position: absolute;
+    left: 0.7em;
+    top: 25%;
+    bottom: 25%;
+    width: 0;
+    border-left: 0.5pt solid #c4b5a4;
+}
+
+/* 3. Horizontal tee from vertical line leftward to each parent card */
+.tree-ancestors > .tree-node > .tree-card-wrap::before {
+    content: "";
+    position: absolute;
+    left: -0.7em;
+    top: 50%;
+    width: 0.7em;
+    height: 0;
+    border-top: 0.5pt solid #c4b5a4;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DENSITY SCALING — gen-depth-N on .tree-container
+   ═══════════════════════════════════════════════════════════════════════════
+
+   Depth 0-1: 1–2 people, very spacious
+   Depth 2:   4 ancestors, comfortable
+   Depth 3:   8 ancestors, moderate
+   Depth 4:   16 ancestors, tight
+   Depth 5+:  32+ ancestors, maximum density
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Depth 0–1: Spacious ──────────────────────────────────────────────────── */
+
+.gen-depth-0 .tree-person,
+.gen-depth-1 .tree-person {
+    padding: 0.45em 0.7em;
+}
+
+.gen-depth-0 .tree-person .tree-name,
+.gen-depth-1 .tree-person .tree-name {
+    font-size: 0.9em;
+}
+
+.gen-depth-0 .tree-person .tree-dates,
+.gen-depth-1 .tree-person .tree-dates {
+    font-size: 0.6em;
+}
+
+.gen-depth-0 .tree-ancestors,
+.gen-depth-1 .tree-ancestors {
+    padding-left: 1.8em;
+}
+
+.gen-depth-0 .tree-ancestors > .tree-node,
+.gen-depth-1 .tree-ancestors > .tree-node {
+    margin: 0.4em 0;
+}
+
+/* ── Depth 2: Comfortable ─────────────────────────────────────────────────── */
+
+.gen-depth-2 .tree-person {
+    padding: 0.3em 0.5em;
+}
+
+.gen-depth-2 .tree-person .tree-name {
+    font-size: 0.8em;
+}
+
+.gen-depth-2 .tree-person .tree-dates {
+    font-size: 0.55em;
+}
+
+.gen-depth-2 .tree-ancestors {
+    padding-left: 1.4em;
+}
+
+.gen-depth-2 .tree-ancestors > .tree-node {
+    margin: 0.3em 0;
+}
+
+/* ── Depth 3: Moderate ────────────────────────────────────────────────────── */
+
+.gen-depth-3 .tree-person {
+    padding: 0.2em 0.4em;
+}
+
+.gen-depth-3 .tree-person .tree-name {
+    font-size: 0.7em;
+}
+
+.gen-depth-3 .tree-person .tree-dates,
+.gen-depth-3 .tree-person .tree-dates-inline {
+    font-size: 0.48em;
+}
+
+.gen-depth-3 .tree-ancestors {
+    padding-left: 1.1em;
+}
+
+.gen-depth-3 .tree-ancestors > .tree-node {
+    margin: 0.15em 0;
+}
+
+.gen-depth-3 .tree-node.has-parents > .tree-card-wrap::after,
+.gen-depth-3 .tree-ancestors::before,
+.gen-depth-3 .tree-ancestors > .tree-node > .tree-card-wrap::before {
+    border-color: #d4c9bc;
+}
+
+/* ── Depth 4: Tight ───────────────────────────────────────────────────────── */
+
+.gen-depth-4 .tree-person {
+    padding: 0.12em 0.3em;
+    border-width: 0.4pt;
+    border-left-width: 1.5pt;
+}
+
+.gen-depth-4 .tree-person .tree-name {
+    font-size: 0.6em;
+}
+
+.gen-depth-4 .tree-person .tree-dates,
+.gen-depth-4 .tree-person .tree-dates-inline {
+    font-size: 0.42em;
+}
+
+.gen-depth-4 .tree-ancestors {
+    padding-left: 0.8em;
+}
+
+.gen-depth-4 .tree-ancestors > .tree-node {
+    margin: 0.08em 0;
+}
+
+.gen-depth-4 .tree-node.has-parents > .tree-card-wrap::after,
+.gen-depth-4 .tree-ancestors::before,
+.gen-depth-4 .tree-ancestors > .tree-node > .tree-card-wrap::before {
+    border-color: #ddd4c9;
+    border-width: 0.4pt;
+}
+
+/* shorter connector lines at high density */
+.gen-depth-4 .tree-node.has-parents > .tree-card-wrap::after {
+    width: 0.5em;
+    right: -0.5em;
+}
+.gen-depth-4 .tree-ancestors > .tree-node > .tree-card-wrap::before {
+    width: 0.5em;
+    left: -0.5em;
+}
+.gen-depth-4 .tree-ancestors::before {
+    left: 0.5em;
+}
+.gen-depth-4 .tree-ancestors {
+    padding-left: 0.65em;
+}
+
+/* ── Depth 5+: Maximum density ────────────────────────────────────────────── */
+
+.gen-depth-5 .tree-person,
+.gen-depth-6 .tree-person {
+    padding: 0.08em 0.2em;
+    border-width: 0.3pt;
+    border-left-width: 1pt;
+}
+
+.gen-depth-5 .tree-person .tree-name,
+.gen-depth-6 .tree-person .tree-name {
+    font-size: 0.5em;
+}
+
+.gen-depth-5 .tree-person .tree-dates,
+.gen-depth-5 .tree-person .tree-dates-inline,
+.gen-depth-6 .tree-person .tree-dates,
+.gen-depth-6 .tree-person .tree-dates-inline {
+    font-size: 0.38em;
+}
+
+.gen-depth-5 .tree-ancestors,
+.gen-depth-6 .tree-ancestors {
+    padding-left: 0.5em;
+}
+
+.gen-depth-5 .tree-ancestors > .tree-node,
+.gen-depth-6 .tree-ancestors > .tree-node {
+    margin: 0.04em 0;
+}
+
+.gen-depth-5 .tree-node.has-parents > .tree-card-wrap::after,
+.gen-depth-6 .tree-node.has-parents > .tree-card-wrap::after {
+    width: 0.35em;
+    right: -0.35em;
+}
+.gen-depth-5 .tree-ancestors > .tree-node > .tree-card-wrap::before,
+.gen-depth-6 .tree-ancestors > .tree-node > .tree-card-wrap::before {
+    width: 0.35em;
+    left: -0.35em;
+}
+.gen-depth-5 .tree-ancestors::before,
+.gen-depth-6 .tree-ancestors::before {
+    left: 0.35em;
+}
+
+.gen-depth-5 .tree-node.has-parents > .tree-card-wrap::after,
+.gen-depth-5 .tree-ancestors::before,
+.gen-depth-5 .tree-ancestors > .tree-node > .tree-card-wrap::before,
+.gen-depth-6 .tree-node.has-parents > .tree-card-wrap::after,
+.gen-depth-6 .tree-ancestors::before,
+.gen-depth-6 .tree-ancestors > .tree-node > .tree-card-wrap::before {
+    border-color: #e2dbd2;
+    border-width: 0.3pt;
+}
+
+/* Focal person retains emphasis at all densities */
+.tree-person.tree-focal {
+    padding: 0.4em 0.65em;
+    border: 1pt solid #c4a66a;
+    border-left: 2.5pt solid #c4a66a;
+    background: #faf6ee;
+    box-shadow: 0 0 0 1.5pt #f0e8d8;
+}
+
+.tree-person.tree-focal .tree-name {
+    font-size: 0.9em;
+}
+
+.tree-person.tree-focal .tree-dates {
+    font-size: 0.58em;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PRINT PAGE RULES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@page tree-page {
+    @bottom-center { content: none; }
+    @top-left { content: none; }
+    @top-right { content: none; }
+}
+
+/* Allow tree to flow across pages but keep individual nodes together */
+.tree-spread {
+    page-break-inside: auto;
+}
+
+.tree-node {
+    page-break-inside: avoid;
+}
